@@ -18,6 +18,12 @@
 .documento-salvo[hidden]{display:none}
 .documento-salvo img{display:block;width:100%;height:auto;margin:8px 0 14px;background:#fff}
 .documento-salvo .alt{margin:8px 0 0}
+.selo-apoiador{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin:20px 0}.selo-apoiador canvas{width:min(220px,100%);height:auto}#cert{height:auto}
+.aviso-reserva{margin:16px 0;padding:12px 16px;border:2px solid #b91c1c;border-radius:12px;background:#fff1f2;color:#991b1b}
+.aviso-reserva p{margin:0}
+.aviso-reserva p+p{margin-top:6px}
+.aviso-reserva a{color:inherit;text-decoration:underline;white-space:nowrap}
+body.contrast .aviso-reserva{background:#1a1111;color:#fda4af;border-color:currentColor}
 </style>
 <style></style></head><body><header><img alt="Pequenos Artistas — Ateliê Criativo" src="media/5166d68d1f84cc4974d89fc4.webp"><nav><a href="#vitrine">Vitrine</a><a href="#bastidores">Bastidores</a><a href="#livro">Livro digital</a><a href="#missao">Missão</a><a href="#credencial">Credencial</a><a href="#certificado">Certificado</a><a href="#sacola">Sacola</a><a href="#identidade">Nossa identidade</a><a href="#empreendedores">Empreendedores</a><a href="#meus-documentos">Meus documentos</a></nav><a class="instagram-destaque" href="https://www.instagram.com/artistas.pequenos/">
   <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -69,16 +75,19 @@
 </a></p>
 </section>
 <section id="vitrine"><h2>Vitrine de criações</h2><p>Escolha sua criação favorita. Fotos de referência e preços demonstrativos, sujeitos à aprovação da equipe.</p><div class="grid" id="products"></div></section>
-<section class="purple" id="sacola"><h2>Minha sacola — escolha hoje, retire na feira!</h2><p><strong>Modo demonstração:</strong> valores ilustrativos. Nenhum pagamento real ou reserva garantida.</p><div aria-live="polite" id="bag"></div><label>Nome do comprador adulto <input id="buyer" maxlength="60" placeholder="Nome para retirada"></label><label>Modalidade <select id="mode"><option value="pix">Compra antecipada via Pix</option><option value="reserve">Reserva com pagamento no estande</option><option value="gift">Presentear um familiar</option></select></label><div id="payinfo"></div><button onclick="pedido()">Gerar pedido demonstrativo</button><p id="order" role="status"></p><textarea aria-label="Resumo do pedido" id="request" readonly="" rows="6" style="width:100%"></textarea><button class="alt" onclick="copiar('request')">Copiar pedido</button> <button class="alt" onclick="saveOrder()">Salvar pedido</button> <button onclick="whatsapp()">Compartilhar pedido pelo WhatsApp</button> <button type="button" class="alt" id="pagamento-realizado">Pagamento realizado</button><p><strong>É necessário encaminhar o comprovante de pagamento pelo WhatsApp.</strong> Após pagar, clique em “Pagamento realizado”, selecione a conversa com o responsável e anexe o comprovante. Aguarde a confirmação.</p><p>Retirada: 05/12/2026, das 9h às 12h, Escola José Maria Alckmin. O voucher válido depende de confirmação pelo responsável.</p></section>
+<section class="purple" id="sacola"><h2>Minha sacola — escolha hoje, retire na feira!</h2><p><strong>Modo demonstração:</strong> valores ilustrativos. Nenhum pagamento real ou reserva garantida.</p><div aria-live="polite" id="bag"></div><label>Nome do comprador adulto <input id="buyer" maxlength="60" placeholder="Nome para retirada"></label><label>Modalidade <select id="mode"><option value="pix">Compra antecipada via Pix</option><option value="reserve">Reserva com pagamento no estande</option><option value="gift">Presentear um familiar</option></select></label><div id="payinfo"></div><button onclick="pedido()">Gerar pedido demonstrativo</button><p id="order" role="status"></p><textarea aria-label="Resumo do pedido" id="request" readonly="" rows="6" style="width:100%"></textarea><button class="alt" onclick="copiar('request')">Copiar pedido</button> <button class="alt" onclick="saveOrder()">Salvar pedido</button> <button onclick="whatsapp()">Compartilhar pedido pelo WhatsApp</button> <button type="button" class="alt" id="pagamento-realizado">Pagamento realizado</button><div class="aviso-reserva">
+  <p><strong>A confirmação e a reserva do pedido só são feitas após o envio do comprovante de pagamento e do registro do pedido pelo WhatsApp <a href="https://wa.me/5531991560715" target="_blank" rel="noopener noreferrer">+55 31 99156-0715</a>.</strong></p>
+  <p>Depois de pagar, clique em “Pagamento realizado” para abrir a conversa com os dados do pedido. Anexe o comprovante e envie a mensagem.</p>
+</div><p>Retirada: 05/12/2026, das 9h às 12h, Escola José Maria Alckmin. O voucher válido depende de confirmação pelo responsável.</p></section>
 <section class="pink" id="presente"><h2>Presenteie um familiar</h2><p>Um presente feito à mão é uma maneira de dizer: lembrei de você.</p><label>Para quem? <input id="recipient" maxlength="35" placeholder="Ex.: Vovó"></label><label>Mensagem <textarea id="message" maxlength="150">Escolhi esta lembrança com carinho. Que ela leve um pouco da alegria e da criatividade dos Pequenos Artistas até você!</textarea></label><button onclick="gift()">Criar cartão de presente</button><div aria-live="polite" class="card" id="giftout"></div></section>
 <section id="bastidores"><h2>Por trás de cada criação</h2><p>Conheça materiais, detalhes e ideias compartilhadas durante a preparação da feira. A galeria evita expor rostos e informações pessoais.</p><div class="grid" id="gallery"></div></section>
 <section class="blue" id="livro"><span class="tag">LIVRO DIGITAL • HISTÓRIA DO ARTESANATO</span><h2>O segredo das mãos mágicas</h2><div class="card book"><div id="page"></div><button class="alt" onclick="turn(-1)">Anterior</button> <button onclick="turn(1)">Próximo</button> <button class="alt" onclick="ler(document.getElementById('page').innerText)">Ouvir capítulo</button></div><p>Uma aventura ficcional com história do artesanato simplificada para crianças.</p></section>
 <section class="green" id="missao"><h2>Missão especial: Guardião do Artesanato</h2><p>Leia o livro, responda aos desafios e conquiste seu passaporte. A última missão é visitar nosso estande!</p><div aria-live="polite" class="card" id="quiz"></div><canvas height="540" hidden="" id="pass" width="800"></canvas><button hidden="" id="passsave" onclick="download('pass','passaporte')">Salvar passaporte</button></section>
 <section class="purple" id="credencial"><h2>Minha credencial virtual</h2><p>Crie sua própria credencial de visitante especial. A foto fica apenas neste navegador e não é enviada a nenhum servidor.</p><label>Nome ou apelido (opcional) <input id="nick" maxlength="30" placeholder="Pequeno artista"></label><label>Foto (opcional, com autorização do responsável) <input accept="image/*" id="photo" type="file"></label><button onclick="saveGeneratedDocument('badge')">Gerar credencial</button><button class="alt" onclick="saveGeneratedDocument('badge',true)">Remover foto</button><div><canvas height="520" id="badge" width="800"></canvas></div><button onclick="download('badge','credencial')">Salvar credencial</button> <a href="#meus-documentos">Ver meus documentos</a></section>
-<section class="pink" id="certificado"><h2>Certificado de incentivo à criatividade</h2><div class="seal">EU INCENTIVO<br>PEQUENOS<br>ARTISTAS</div><p>Há gestos que parecem pequenos, mas deixam marcas enormes. Ao acreditar no talento de uma criança, você ajuda a construir confiança, coragem e sonhos. Obrigado por valorizar cada tentativa, cada descoberta e cada criação feita com carinho.</p><label>Nome do homenageado (opcional) <input id="honor" maxlength="40"></label><button onclick="saveGeneratedDocument('cert')">Gerar meu certificado</button><div><canvas height="700" id="cert" width="1000"></canvas></div><button onclick="download('cert','certificado')">Salvar certificado</button> <a href="#meus-documentos">Ver meus documentos</a></section>
+<section class="pink" id="certificado"><h2>Certificado de incentivo à criatividade</h2><p>Há gestos que parecem pequenos, mas deixam marcas enormes. Ao acreditar no talento de uma criança, você ajuda a construir confiança, coragem e sonhos. Obrigado por valorizar cada tentativa, cada descoberta e cada criação feita com carinho.</p><label>Nome do homenageado (opcional) <input id="honor" maxlength="40"></label><label>Foto para o selo “Eu apoio” (opcional)<input id="supporter-photo" type="file" accept="image/*"></label><p>A foto aparece no seu selo e no certificado. Os dois ficam neste navegador.</p><button type="button" class="alt" onclick="document.getElementById('supporter-photo').value='';saveGeneratedDocument('cert')">Remover foto do selo</button> <button onclick="saveGeneratedDocument('cert')">Gerar meu certificado</button><p id="supporter-status" role="status"></p><div class="selo-apoiador"><canvas id="supporter-seal" width="480" height="480" aria-label="Selo Eu apoio os Pequenos Artistas"></canvas><button type="button" onclick="download('supporter-seal','selo-eu-apoio')">Salvar selo Eu apoio</button></div><div><canvas height="700" id="cert" width="1000"></canvas></div><button onclick="download('cert','certificado')">Salvar certificado</button> <a href="#meus-documentos">Ver meus documentos</a></section>
 <section class="blue" id="meus-documentos" aria-labelledby="titulo-meus-documentos">
   <h2 id="titulo-meus-documentos">Meus documentos</h2>
-  <p>Sua credencial e seu certificado mais recentes ficam salvos neste navegador. Baixe uma cópia para guardar em outro dispositivo.</p>
+  <p>Sua credencial, seu certificado e seu selo mais recentes ficam salvos neste navegador. Baixe uma cópia para guardar em outro dispositivo.</p>
   <p id="documentos-vazio">Gere sua <a href="#credencial">credencial</a> ou seu <a href="#certificado">certificado</a> para vê-los aqui.</p>
   <div class="grid">
     <article class="card documento-salvo" id="documento-badge" hidden>
@@ -86,6 +95,11 @@
       <img alt="Credencial de visitante gerada">
       <a class="btn" download="credencial.png">Baixar credencial</a>
       <button class="alt" type="button" onclick="forgetDocument('badge')">Excluir credencial salva</button>
+    </article>
+    <article class="card documento-salvo" id="documento-supporter-seal" hidden>
+      <h3>Meu selo Eu apoio</h3><img alt="Selo Eu apoio os Pequenos Artistas">
+      <a class="btn" download="selo-eu-apoio.png">Baixar selo Eu apoio</a>
+      <button class="alt" type="button" onclick="forgetDocument('supporter-seal')">Excluir selo salvo</button>
     </article>
     <article class="card documento-salvo" id="documento-cert" hidden>
       <h3>Meu certificado</h3>
@@ -130,7 +144,78 @@ function draw(id,title,lines){let c=$(id),x=c.getContext('2d'),w=c.width,h=c.hei
   }
   return true;
 }
-function certificate(){draw('cert','Certificado de incentivo',[$('honor').value||'A quem acredita nas crianças','Seu gesto valoriza o talento e a coragem de criar.','Você ajuda a transformar pequenas ideias','em grandes sonhos.','Obrigado por incentivar nossos pequenos artistas!','Feira de Artesanato • 2026'])}function download(id,n){let a=document.createElement('a');a.download=n+'.png';a.href=$(id).toDataURL();a.click()}render();credential();certificate();</script><script>(()=>{const g=document.getElementById("gallery");if(!g)return;g.replaceChildren();for(const p of [{"src":"media/f04e3c03e01904944bb3a245.webp","caption":"Equipe de sucesso, OK!"},{"src":"media/72de4d32d79d37415fa04826.webp","caption":"Uniforme dos pequenos empreendedoreS, OK."},{"src":"media/4e30500d408991787178781b.webp","caption":"Decoração, OK!"},{"src":"media/abeedf7613d715ea53e382e8.webp","caption":"Criatividade, OK!"},{"src":"media/393fdb4daeb80162b8558dea.webp","caption":"Produção acelerada, OK!"},{"src":"media/d52f54b9e2650d677440f17a.webp","caption":"Divulgação, OK!"},{"src":"media/af3e9b26ac484ff9a43ef1b0.webp","caption":"Satisfação do Resultado, OK!"},{"src":"media/28777130eaed1ab4e7d9abad.webp","caption":"Imaginação, OK!"},{"src":"media/a8de23df05498bd1132544cb.webp","caption":"Capricho, OK!"},{"src":"media/c49482d091975a8f123c9510.webp","caption":"Coletividade, OK!!!"},{"src":"media/b0e786d82101464cf6189aaf.webp","caption":"Organização financeira, OK!"},{"src":"media/b9a0a40152eb6f1941ed6431.webp","caption":"Gestão, OK."},{"src":"media/3cb1d61f5f60f91a1b6d502e.webp","caption":"Metas de engajamento, OK!"}]){const f=document.createElement("figure");f.className="card";const im=document.createElement("img");im.loading="lazy";im.src=p.src;im.alt=p.caption;const c=document.createElement("figcaption");c.textContent=p.caption;f.append(im,c);g.append(f)}})();</script><script>(function shopV3(c){const g=id=>document.getElementById(id);let notice='Produtos exclusivos, em quantidades limitadas. Fotos referenciais; podem ocorrer variações de cor, estampa, acabamento ou apresentação. Substituições somente com concordância do comprador.';g('presente')?.remove();document.querySelectorAll('a[href="#presente"]').forEach(e=>e.remove());g('vitrine').querySelector('p').textContent=notice;g('sacola').querySelector('p').textContent=notice;g('mode').closest('label').style.display='none';
+
+let certificateVersion = 0;
+function supporterImage(src) {
+  const img = new Image();
+  if (!src.startsWith('blob:')) img.crossOrigin = 'anonymous';
+  img.src = src;
+  return img.decode().then(()=>img);
+}
+const supporterBrand = supporterImage('media/identidade-organizacional.webp').catch(()=>null);
+async function certificate() {
+  const version = ++certificateVersion;
+  const name = $('honor').value.trim();
+  const file = $('supporter-photo').files[0];
+  const url = file ? URL.createObjectURL(file) : null;
+  let photo, brand;
+  try {
+    [brand,photo] = await Promise.all([supporterBrand,url ? supporterImage(url) : null]);
+  } catch {
+    if (version===certificateVersion) $('supporter-status').textContent='A foto não abriu. Escolha outra imagem ou remova a foto para continuar.';
+    return false;
+  } finally {
+    if (url) URL.revokeObjectURL(url);
+  }
+  if (version !== certificateVersion) return false;
+  $('supporter-status').textContent='';
+  const seal = $('supporter-seal'), pen = seal.getContext('2d');
+  function disc(context,x,y,r,color) {
+    context.fillStyle=color;
+    context.beginPath();context.arc(x,y,r,0,Math.PI*2);context.fill();
+  }
+  function line(context,text,x,y,font,color,width) {
+    context.fillStyle=color;context.font=font;context.textAlign='center';
+    context.fillText(text,x,y,width);
+  }
+  pen.clearRect(0,0,480,480);
+  disc(pen,240,240,237,'#68218c');
+  disc(pen,240,240,226,'#ffd744');
+  disc(pen,240,240,214,'#fff8e5');
+  line(pen,'EU APOIO',240,93,'900 46px system-ui','#68218c',320);
+  disc(pen,240,222,107,'#ee4693');
+  disc(pen,240,222,100,'#fff');
+  if(photo) {
+    const side=Math.min(photo.naturalWidth,photo.naturalHeight);
+    pen.save();pen.beginPath();pen.arc(240,222,95,0,2*Math.PI);pen.clip();
+    pen.drawImage(photo,(photo.naturalWidth-side)/2,(photo.naturalHeight-side)/2,side,side,145,127,190,190);
+    pen.restore();
+  } else if(brand) {
+    pen.drawImage(brand,160,4,386,117,151,194,178,54);
+  } else {
+    line(pen,'Ateliê Criativo',240,233,'bold 22px system-ui','#68218c',170);
+  }
+  line(pen,'Pequenos Artistas',240,366,'bold 35px system-ui','#68218c',342);
+  line(pen,name||'Ateliê Criativo',240,406,'bold 23px system-ui','#794251',285);
+  const canvas=$('cert'), ctx=canvas.getContext('2d');
+  ctx.fillStyle='#fff9e8';ctx.fillRect(0,0,1000,700);
+  ctx.strokeStyle='#68218c';ctx.lineWidth=8;ctx.strokeRect(12,12,976,676);
+  ctx.strokeStyle='#f6bd26';ctx.lineWidth=3;ctx.strokeRect(24,24,952,652);
+  if(brand) ctx.drawImage(brand,0,0,720,178,176,37,648,160);
+  else line(ctx,'Pequenos Artistas • Ateliê Criativo',500,135,'bold 42px system-ui','#68218c',840);
+  line(ctx,'Certificado de incentivo à criatividade',500,259,'bold 42px Georgia','#68218c',890);
+  ctx.fillStyle='#f1c34a';ctx.fillRect(90,283,820,3);
+  ctx.drawImage(seal,57,326,293,293);
+  line(ctx,'Concedido a',645,358,'23px system-ui','#6c4a69',530);
+  line(ctx,name||'A quem acredita nas crianças',645,415,'bold 40px Georgia','#68218c',555);
+  for(const [i,text] of ['Seu gesto valoriza o talento e a coragem de criar.',
+    'Você ajuda a transformar pequenas ideias','em grandes sonhos.'].entries())
+    line(ctx,text,645,473+i*36,'23px system-ui','#432a42',535);
+  line(ctx,'Feira de Artesanato • 2026',645,598,'bold 22px system-ui','#68218c',530);
+  line(ctx,'Pequenas mãos, grandes criações!',500,654,'italic 26px Georgia','#9b205f',815);
+  return true;
+}
+function download(id,n){let a=document.createElement('a');a.download=n+'.png';a.href=$(id).toDataURL();a.click()}render();credential();certificate();</script><script>(()=>{const g=document.getElementById("gallery");if(!g)return;g.replaceChildren();for(const p of [{"src":"media/f04e3c03e01904944bb3a245.webp","caption":"Equipe de sucesso, OK!"},{"src":"media/72de4d32d79d37415fa04826.webp","caption":"Uniforme dos pequenos empreendedoreS, OK."},{"src":"media/4e30500d408991787178781b.webp","caption":"Decoração, OK!"},{"src":"media/abeedf7613d715ea53e382e8.webp","caption":"Criatividade, OK!"},{"src":"media/393fdb4daeb80162b8558dea.webp","caption":"Produção acelerada, OK!"},{"src":"media/d52f54b9e2650d677440f17a.webp","caption":"Divulgação, OK!"},{"src":"media/af3e9b26ac484ff9a43ef1b0.webp","caption":"Satisfação do Resultado, OK!"},{"src":"media/28777130eaed1ab4e7d9abad.webp","caption":"Imaginação, OK!"},{"src":"media/a8de23df05498bd1132544cb.webp","caption":"Capricho, OK!"},{"src":"media/c49482d091975a8f123c9510.webp","caption":"Coletividade, OK!!!"},{"src":"media/b0e786d82101464cf6189aaf.webp","caption":"Organização financeira, OK!"},{"src":"media/b9a0a40152eb6f1941ed6431.webp","caption":"Gestão, OK."},{"src":"media/3cb1d61f5f60f91a1b6d502e.webp","caption":"Metas de engajamento, OK!"}]){const f=document.createElement("figure");f.className="card";const im=document.createElement("img");im.loading="lazy";im.src=p.src;im.alt=p.caption;const c=document.createElement("figcaption");c.textContent=p.caption;f.append(im,c);g.append(f)}})();</script><script>(function shopV3(c){const g=id=>document.getElementById(id);let notice='Produtos exclusivos, em quantidades limitadas. Fotos referenciais; podem ocorrer variações de cor, estampa, acabamento ou apresentação. Substituições somente com concordância do comprador.';g('presente')?.remove();document.querySelectorAll('a[href="#presente"]').forEach(e=>e.remove());g('vitrine').querySelector('p').textContent=notice;g('sacola').querySelector('p').textContent=notice;g('mode').closest('label').style.display='none';
 g('mode').querySelectorAll('option:not([value=pix])').forEach(option=>option.remove());g('mode').value='pix';let orderButton=g('sacola').querySelector('[onclick="pedido()"]');orderButton.textContent='Gerar demonstrativo do pedido';document.querySelector('footer').textContent=document.title+' • Feira escolar • Pagamento conferido manualmente';let baseRender=render;render=function(){baseRender();
 if(!lastOrder)g('order').textContent='';g('products').querySelectorAll('button').forEach(b=>{if(!b.getAttribute('onclick').includes("'pix'"))b.remove();else{
   const i=Number(b.closest('article').dataset.product);
@@ -176,9 +261,9 @@ g('pagamento-realizado').addEventListener('click',()=>{
     'Total: '+money(total()),
     'Vou anexar o comprovante nesta conversa. Aguardo a confirmação.'
   ].join('\n');
-  g('order').textContent='Pedido '+id+' — anexe o comprovante no WhatsApp e aguarde a confirmação.';
+  g('order').textContent='Pedido '+id+' — envie os dados do pedido e anexe o comprovante no WhatsApp. Aguarde a confirmação.';
   openWhatsApp(message);
-});render()})({"key": "05856438655", "name": "Tiago", "phone": "", "ready": true});</script><script>(function variantGallery(galleries){let previous=render;render=function(){previous();let root=document.getElementById('products');if(!root)return;let cards=[...root.children];cards.forEach((card,i)=>{let media=galleries[i];if(!media?.length)return;let wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0';media.forEach(m=>{let e=document.createElement(m.kind==='video'?'video':'img');e.src=m.src;e.style.cssText='width:140px;height:110px;object-fit:contain;flex:none;scroll-snap-align:start';if(m.kind==='video'){e.controls=true;e.preload='none';e.playsInline=true}else{e.loading='lazy';e.alt='Foto da peça';e.onclick=()=>{let dialog=document.createElement('dialog'),im=document.createElement('img'),close=document.createElement('button');im.src=m.src;im.style.cssText='max-width:80vw;max-height:75vh;display:block';close.textContent='Fechar';close.onclick=()=>dialog.close();dialog.append(im,close);document.body.append(dialog);dialog.onclose=()=>dialog.remove();dialog.showModal()}}wrap.append(e)});card.append(wrap)})};render()})([[{"src": "media/b3c53dbca033f642580a70bd.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 20_58_46-7.png"}], [{"src": "media/61b14195c41ac28b551e654f.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 20_58_47-8.png"}], [{"src": "media/9b01ed132559c856b809a9fd.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 20_58_43-2.png"}], [{"src": "media/67f1f56f57b3192d27bd8537.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 20_58_44-3.png"}], [{"src": "media/d652cc23b19252303bf524a9.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 20_58_44-4.png"}], [{"src": "media/e8c7c37347f8eac498919433.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 20_58_45-5.png"}], [{"src": "media/6c15ebd0694eed1ad946dc93.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 20_58_46-6.png"}], [{"src": "media/fe183862dd625186fe5bba38.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 20_58_42-1.png"}], [{"src": "media/efb8949840aca846dff1c06e.webp", "kind": "image", "name": "WhatsApp Image 2026-12-03 at 20.08.54.jpeg"}], [{"src": "media/09c15d4e17a2dd6cdff5e597.webp", "kind": "image", "name": "WhatsApp Image 2026-12-03 at 20.07.09 (1).jpeg"}], [{"src": "media/1afe1d2efc04b75fc7a494c4.webp", "kind": "image", "name": "WhatsApp Image 2026-12-03 at 20.07.10 (1).jpeg"}], [], [{"src": "media/bbf1134149ce4705aa13f4c5.webp", "kind": "image", "name": "WhatsApp Image 2026-12-03 at 20.07.09.jpeg"}], [{"src": "media/c3b8711d273573cc6fbbbe05.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 21_28_07-4.png"}], [{"src": "media/f38396da6534576572e70d3b.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 21_28_08-6.png"}], [{"src": "media/1d926296eb0e13322a9a8faa.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 21_28_09-7.png"}], [{"src": "media/12d1a5db3d3ad491a8648de0.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 21_28_05-1.png"}], [{"src": "media/3ba6bdcbeccd39afbde1b474.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 21_28_06-3.png"}], [], [], [], []]);</script>
+});render()})({"key": "05856438655", "name": "Tiago", "phone": "5531991560715", "ready": true});</script><script>(function variantGallery(galleries){let previous=render;render=function(){previous();let root=document.getElementById('products');if(!root)return;let cards=[...root.children];cards.forEach((card,i)=>{let media=galleries[i];if(!media?.length)return;let wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0';media.forEach(m=>{let e=document.createElement(m.kind==='video'?'video':'img');e.src=m.src;e.style.cssText='width:140px;height:110px;object-fit:contain;flex:none;scroll-snap-align:start';if(m.kind==='video'){e.controls=true;e.preload='none';e.playsInline=true}else{e.loading='lazy';e.alt='Foto da peça';e.onclick=()=>{let dialog=document.createElement('dialog'),im=document.createElement('img'),close=document.createElement('button');im.src=m.src;im.style.cssText='max-width:80vw;max-height:75vh;display:block';close.textContent='Fechar';close.onclick=()=>dialog.close();dialog.append(im,close);document.body.append(dialog);dialog.onclose=()=>dialog.remove();dialog.showModal()}}wrap.append(e)});card.append(wrap)})};render()})([[{"src": "media/b3c53dbca033f642580a70bd.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 20_58_46-7.png"}], [{"src": "media/61b14195c41ac28b551e654f.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 20_58_47-8.png"}], [{"src": "media/9b01ed132559c856b809a9fd.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 20_58_43-2.png"}], [{"src": "media/67f1f56f57b3192d27bd8537.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 20_58_44-3.png"}], [{"src": "media/d652cc23b19252303bf524a9.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 20_58_44-4.png"}], [{"src": "media/e8c7c37347f8eac498919433.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 20_58_45-5.png"}], [{"src": "media/6c15ebd0694eed1ad946dc93.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 20_58_46-6.png"}], [{"src": "media/fe183862dd625186fe5bba38.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 20_58_42-1.png"}], [{"src": "media/efb8949840aca846dff1c06e.webp", "kind": "image", "name": "WhatsApp Image 2026-12-03 at 20.08.54.jpeg"}], [{"src": "media/09c15d4e17a2dd6cdff5e597.webp", "kind": "image", "name": "WhatsApp Image 2026-12-03 at 20.07.09 (1).jpeg"}], [{"src": "media/1afe1d2efc04b75fc7a494c4.webp", "kind": "image", "name": "WhatsApp Image 2026-12-03 at 20.07.10 (1).jpeg"}], [], [{"src": "media/bbf1134149ce4705aa13f4c5.webp", "kind": "image", "name": "WhatsApp Image 2026-12-03 at 20.07.09.jpeg"}], [{"src": "media/c3b8711d273573cc6fbbbe05.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 21_28_07-4.png"}], [{"src": "media/f38396da6534576572e70d3b.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 21_28_08-6.png"}], [{"src": "media/1d926296eb0e13322a9a8faa.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 21_28_09-7.png"}], [{"src": "media/12d1a5db3d3ad491a8648de0.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 21_28_05-1.png"}], [{"src": "media/3ba6bdcbeccd39afbde1b474.webp", "kind": "image", "name": "Imagem do ChatGPT 3 de dez. de 2026, 21_28_06-3.png"}], [], [], [], []]);</script>
 <script>
 (() => {
   const carousel = document.querySelector('.carrossel-equipe');
@@ -241,7 +326,7 @@ const savedDocuments = new Map();
 let badgeRequest = 0;
 
 function showDocuments() {
-  for (const id of ['badge','cert']) {
+  for (const id of ['badge','cert','supporter-seal']) {
     const card = document.getElementById('documento-'+id);
     const image = card.querySelector('img');
     const link = card.querySelector('a');
@@ -265,8 +350,13 @@ async function saveGeneratedDocument(id, clearPhoto = false) {
     const rendered = await credential(clearPhoto, () => request === badgeRequest);
     if (!rendered || request !== badgeRequest) return;
   } else {
-    certificate();
+    if (!await certificate()) return;
+    storeGeneratedDocument('supporter-seal');
   }
+  storeGeneratedDocument(id);
+  showDocuments();
+}
+function storeGeneratedDocument(id) {
   const source = document.getElementById(id).toDataURL('image/png');
   savedDocuments.set(id,source);
   const status = document.getElementById('documentos-status');
@@ -292,7 +382,7 @@ function forgetDocument(id) {
   showDocuments();
 }
 
-for (const id of ['badge','cert']) {
+for (const id of ['badge','cert','supporter-seal']) {
   try {
     const source = localStorage.getItem(documentStoragePrefix+id);
     if (source?.startsWith('data:image/png;base64,')) savedDocuments.set(id,source);
