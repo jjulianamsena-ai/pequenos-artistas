@@ -27,6 +27,7 @@ body.contrast .aviso-reserva{background:#1a1111;color:#fda4af;border-color:curre
 
 #titulo-croche{grid-column:1/-1;margin:18px 0 0;color:inherit}
 #products article[data-croche] > img{object-fit:contain;background:#fff}
+.comprador-vendido{margin:6px 0 0;font-weight:700}
 </style>
 <style></style></head><body><header><img alt="Pequenos Artistas — Ateliê Criativo" src="media/5166d68d1f84cc4974d89fc4.webp"><nav><a href="#vitrine">Vitrine</a><a href="#bastidores">Bastidores</a><a href="#livro">Livro digital</a><a href="#missao">Missão</a><a href="#credencial">Credencial</a><a href="#certificado">Certificado</a><a href="#sacola">Sacola</a><a href="#identidade">Nossa identidade</a><a href="#empreendedores">Empreendedores</a><a href="#meus-documentos">Meus documentos</a></nav><a class="instagram-destaque" href="https://www.instagram.com/artistas.pequenos/">
   <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -321,6 +322,21 @@ cards.forEach((card,i)=>{let media=galleries[i];if(!media?.length)return;let wra
       }
       product[3] = quantity;
     }
+    const buyers = quantities._compradores || {};
+    const renderCatalog = render;
+    render = function () {
+      renderCatalog();
+      for (const card of catalog.querySelectorAll('article[data-product]')) {
+        const product = products[Number(card.dataset.product)];
+        const buyer = buyers[product[0].replace(/&amp;/g, '&')];
+        const sold = card.querySelector('button:disabled');
+        if (product[3] !== 0 || !sold || typeof buyer !== 'string' || !buyer.trim()) continue;
+        const label = document.createElement('p');
+        label.className = 'comprador-vendido';
+        label.textContent = buyer;
+        sold.after(label);
+      }
+    };
     render();
     catalog.inert = false;
   } catch {
