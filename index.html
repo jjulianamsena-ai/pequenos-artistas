@@ -84,11 +84,12 @@ body.contrast .aviso-estoque{background:#1b1120;color:#fff;border-color:#fff}
 </a></p>
 </section>
 <section id="vitrine"><h2>Vitrine de criações</h2>
-<div id="estoque-zerado" class="aviso-estoque" hidden>
+
+<p>Escolha sua criação favorita. Fotos de referência e preços demonstrativos, sujeitos à aprovação da equipe.</p><div id="estoque-zerado" class="aviso-estoque" hidden>
   <h3>Estoque zerado. Vendemos tudo!</h3>
   <p><strong>Parabéns aos jovens empreendedores dos Pequenos Artistas!</strong> Obrigado a todos que apoiaram a nossa feira.</p>
 </div>
-<p>Escolha sua criação favorita. Fotos de referência e preços demonstrativos, sujeitos à aprovação da equipe.</p><div class="grid" id="products"></div></section>
+<div class="grid" id="products"></div></section>
 <section class="purple" id="sacola"><h2>Minha sacola — escolha hoje, retire na feira!</h2><p><strong>Modo demonstração:</strong> valores ilustrativos. Nenhum pagamento real ou reserva garantida.</p><div aria-live="polite" id="bag"></div><label>Nome do comprador adulto <input id="buyer" maxlength="60" placeholder="Nome para retirada"></label><label>Modalidade <select id="mode"><option value="pix">Compra antecipada via Pix</option><option value="reserve">Reserva com pagamento no estande</option><option value="gift">Presentear um familiar</option></select></label><div id="payinfo"></div><button onclick="pedido()">Gerar pedido demonstrativo</button><p id="order" role="status"></p><textarea aria-label="Resumo do pedido" id="request" readonly="" rows="6" style="width:100%"></textarea><button class="alt" onclick="copiar('request')">Copiar pedido</button> <button class="alt" onclick="saveOrder()">Salvar pedido</button> <button onclick="whatsapp()">Compartilhar pedido pelo WhatsApp</button> <button type="button" class="alt" id="pagamento-realizado">Pagamento realizado</button><div class="aviso-reserva">
   <p><strong>A confirmação e a reserva do pedido só são feitas após o envio do comprovante de pagamento e do registro do pedido pelo WhatsApp <a href="https://wa.me/5531991560715" target="_blank" rel="noopener noreferrer">+55 31 99156-0715</a>.</strong></p>
   <p>Depois de pagar, clique em “Pagamento realizado” para abrir a conversa com os dados do pedido. Anexe o comprovante e envie a mensagem.</p>
